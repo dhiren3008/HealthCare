@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare | Patient Registration</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>EMERGENCY: +91 7425994177</span>
+            <span>Open 24/7</span>
+            <span>Kolhapur, Maharashtra</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Patient Portal Login</span>
+        </div>
+    </div>
+
+    <!-- Main Hero Container -->
+    <div class="hero-wrapper">
+        <header class="navbar">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-icon" aria-hidden="true">+</span>
+                <span class="logo-text">HealthCare</span>
+            </a>
+            <nav class="nav" aria-label="Primary Navigation">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-left">
+                <p class="hero-eyebrow">Private Healthcare Excellence</p>
+                <h1>Modern Medicine.<br>Caring People.</h1>
+                <p class="hero-description">
+                    World-class care with advanced technology and expert specialists focused on your well-being.
+                </p>
+
+                <div class="hero-actions">
+                    <button type="button" id="regs-form-btn" class="btn btn-primary">
+                        Registration Form
+                    </button>
+                    <a href="patient.html" id="view-list-btn" class="btn btn-secondary">
+                        View List
+                    </a>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <p class="stat-number">25+</p>
+                        <span class="stat-label">Years of Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-number">50K+</p>
+                        <span class="stat-label">Patients Treated</span>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-number">100+</p>
+                        <span class="stat-label">Expert Doctors</span>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-number">4.8★</p>
+                        <span class="stat-label">Patient Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <!-- Hero illustration / image container -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Patient Registration Popup Modal -->
+    <div id="regs-modal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title">Patient Registration</h2>
+                <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close registration form">
+                    &times;
+                </button>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <form id="regs-form" class="regs-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="full-name">Full Name<span class="required">*</span></label>
+                        <input type="text" id="full-name" name="fullName" placeholder="Enter full name">
+                        <small class="error-msg" id="error-full-name"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age<span class="required">*</span></label>
+                        <input type="number" id="age" name="age" placeholder="Enter age" min="1" max="120">
+                        <small class="error-msg" id="error-age"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender<span class="required">*</span></label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <small class="error-msg" id="error-gender"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile<span class="required">*</span></label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" pattern="^[6-9]\d{9}$" minlength="10" maxlength="10" >
+                        <small class="error-msg" id="error-mobile"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email<span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="example@domain.com">
+                        <small class="error-msg" id="error-email"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blood-group">Blood Group<span class="required">*</span></label>
+                        <select id="blood-group" name="bloodGroup">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <small class="error-msg" id="error-blood-group"></small>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="address">Address<span class="required">*</span></label>
+                        <textarea id="address" name="address" rows="2" placeholder="Enter full address"></textarea>
+                        <small class="error-msg" id="error-address"></small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" id="reset-btn" class="btn btn-outline">Clear</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Register Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="./js/form.js"></script>
+</body>
+</html>

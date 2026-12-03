@@ -1,0 +1,479 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.75rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: background-color var(--transition-fast), 
+    border-color var(--transition-fast), 
+    transform var(--transition-fast);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--color-yellow);
+    color: var(--color-navy);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-yellow-hover);
+}
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-white);
+    border: 1px solid var(--color-white-border);
+}
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--color-white);
+}
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+.btn-outline:hover {
+    background-color: var(--color-bg);
+}
+.btn-danger {
+    background-color: var(--color-error);
+    color: var(--color-white);
+}
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+/* Hero Stats Row */
+.stats-row {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.75rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.stat-number {
+    font-size: var(--fs-stat);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+
+.stat-label {
+    font-size: var(--fs-xs);
+    color: var(--color-white-muted);
+}
+
+/* Pop-up */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: var(--color-overlay);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+ .modal-card {
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow-modal);
+}
+
+.modal-card-sm {
+    max-width: 440px;
+}
+
+.delete-warning-body {
+    padding: 0.25rem 0 0.5rem;
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+    transition: background-color var(--transition-fast), 
+    color var(--transition-fast);
+}
+.modal-close:hover {
+    background-color: var(--color-bg);
+    color: var(--color-navy);
+}
+
+/* Form Status Banner */
+.form-status {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-success {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+    border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+.form-status.is-error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+/* Registration Form & Validation */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem 1.15rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+.required {
+    color: var(--color-error);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-sky);
+    box-shadow: 0 0 0 3px rgba(103, 144, 181, 0.2);
+}
+
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+    border-color: var(--color-error);
+}
+
+.form-group input.is-invalid:focus,
+.form-group select.is-invalid:focus,
+.form-group textarea.is-invalid:focus {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.error-msg {
+    font-size: 0.78rem;
+    color: var(--color-error);
+    min-height: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+/* Patient Table Card & Listing */
+.table-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(19, 27, 70, 0.05);
+}
+
+.table-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.table-card-header h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+.count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(103, 144, 181, 0.14);
+    color: var(--color-navy);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.table-responsive[hidden] {
+    display: none;
+}
+
+.patients-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--fs-sm);
+}
+
+.patients-table thead {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+.patients-table th {
+    padding: 0.85rem 1rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.patients-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+    color: var(--color-text);
+}
+
+.patients-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.patients-table tbody tr:hover {
+    background-color: rgba(103, 144, 181, 0.08);
+}
+
+.patient-name-cell {
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+.blood-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(242, 207, 76, 0.25);
+    color: var(--color-navy);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.85rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-edit {
+    background-color: rgba(242, 207, 76, 0.24);
+    color: var(--color-navy);
+    border: 1px solid rgba(229, 190, 50, 0.6);
+}
+
+.btn-edit:hover {
+    background-color: var(--color-yellow);
+}
+
+.btn-delete {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.btn-delete:hover {
+    background-color: var(--color-error);
+    color: var(--color-white);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.empty-state[hidden] {
+    display: none;
+}
+
+.empty-state h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+.empty-state p {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    max-width: 360px;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .btn {
+        min-height: 44px;
+    }
+
+    .table-card {
+        padding: 1rem;
+    }
+
+    .btn-sm {
+        min-height: 36px;
+        padding: 0.45rem 0.85rem;
+    }
+
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem 1.25rem;
+    }
+
+    .stat-number {
+        font-size: 1.35rem;
+    }
+
+    .modal-overlay {
+        padding: 0.75rem;
+        align-items: flex-end;
+    }
+
+    .modal-card {
+        padding: 1.25rem 1.1rem;
+        border-radius: var(--radius-md);
+        max-height: 90vh;
+        max-height: 90dvh;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 1rem;
+        min-height: 44px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 0.6rem;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}

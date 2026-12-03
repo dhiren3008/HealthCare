@@ -1,0 +1,48 @@
+:root {
+    /* Brand & Reference Theme Colors */
+    --color-navy: #131b46;
+    --color-navy-dark: #0e1435;
+    --color-sky: #6790b5;
+    --color-sky-dark: #547da3;
+    --color-yellow: #f2cf4c;
+    --color-yellow-hover: #e5be32;
+    --color-white: #ffffff;
+    --color-white-soft: rgba(255, 255, 255, 0.85);
+    --color-white-muted: rgba(255, 255, 255, 0.65);
+    --color-white-border: rgba(255, 255, 255, 0.35);
+
+    /* Surfaces & Neutrals */
+    --color-bg: #f1f5f9;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-border: #cbd5e1;
+    --color-overlay: rgba(19, 27, 70, 0.6);
+
+    /* Validation & Status Feedback */
+    --color-error: #dc2626;
+    --color-error-bg: #fef2f2;
+    --color-success: #16a34a;
+    --color-success-bg: #f0fdf4;
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --fs-xs: 0.8125rem;   /* ~13px - top bar & stat labels */
+    --fs-sm: 0.9rem;      /* ~14.5px - nav links & eyebrow */
+    --fs-base: 1rem;      /* 16px - body & inputs */
+    --fs-md: 1.0625rem;   /* ~17px - hero description */
+    --fs-logo: clamp(1.35rem, 3vw, 2.25rem);
+    --fs-stat: 1.65rem;   /* ~26px - stat numbers */
+    --fs-h1: clamp(2.5rem, 4.8vw, 3.85rem);
+
+    /* Radii & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 22px;
+    --radius-pill: 624.938rem;
+    --shadow-hero: 0 20px 45px rgba(19, 27, 70, 0.14);
+    --shadow-modal: 0 24px 50px rgba(19, 27, 70, 0.25);
+
+    /* Layout & Motion */
+    --container-max: 1200px;
+    --transition-fast: 0.2s ease;
+}

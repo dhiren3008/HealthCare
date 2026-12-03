@@ -1,0 +1,35 @@
+{
+  "patients": [
+    {
+      "fullName": "dhiren",
+      "age": "26",
+      "gender": "Male",
+      "mobile": "7499257741",
+      "email": "dhi@gmail.com",
+      "blood": "A-",
+      "address": "asdkjaudgauyKFJgcbiyakjc",
+      "id": "quZWr1ObSPs"
+    },
+    {
+      "fullName": "Aniket Sir",
+      "age": "24",
+      "gender": "Male",
+      "mobile": "7788777788",
+      "email": "ani@gmail.com",
+      "blood": "A+",
+      "address": "qwertysdfghzxcvbnqwertyxcvbnm12333333",
+      "id": "8OFo5anoISk"
+    },
+    {
+      "fullName": "Prathamesh Sir",
+      "age": "26",
+      "gender": "Male",
+      "mobile": "9999999991",
+      "email": "prathamesh@gmail.com",
+      "blood": "O-",
+      "address": "ajdshfohsoefoiwhfsdfhskdfj",
+      "id": "UZi0u28fl0U"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

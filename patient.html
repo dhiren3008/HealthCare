@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare | Patient List</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Dashboard Sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-logo">
+                    <span class="logo-icon" aria-hidden="true">+</span>
+                    <span class="logo-text">HealthCare</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Dashboard Navigation">
+                <a href="patient.html" class="sidebar-link active">Table</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-back-link">&larr; Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- Right Main Content -->
+        <div class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-title-group">
+                    <h1>Patient Records</h1>
+                    <p class="dashboard-subtitle">View, edit, or delete registered patient records</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button type="button" id="regs-form-btn" class="btn btn-primary open-regs-trigger">
+                        + Add Patient
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <section class="table-card" aria-labelledby="table-heading">
+                    <div class="table-card-header">
+                        <h2 id="table-heading">Patient Table</h2>
+                        <span id="patient-count" class="count-badge">0 Patients</span>
+                    </div>
+
+                    <div id="list-status" class="form-status" role="status" aria-live="polite"></div>
+
+                    <div id="table-wrapper" class="table-responsive">
+                        <table id="patients-table" class="patients-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Full Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Blood Group</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patients-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="empty-state" class="empty-state" hidden>
+                        <h3>No patients registered yet</h3>
+                        <p>Click "+ Add Patient" to register your first patient record.</p>
+                        <button type="button" id="empty-add-btn" class="btn btn-primary open-regs-trigger">
+                            Register First Patient
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Reused Patient Registration / Edit Popup Modal -->
+    <div id="regs-modal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title">Patient Registration</h2>
+                <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close registration form">
+                    &times;
+                </button>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <form id="regs-form" class="regs-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="full-name">Full Name<span class="required">*</span></label>
+                        <input type="text" id="full-name" name="fullName" placeholder="Enter full name">
+                        <small class="error-msg" id="error-full-name"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age<span class="required">*</span></label>
+                        <input type="number" id="age" name="age" placeholder="Enter age">
+                        <small class="error-msg" id="error-age"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender<span class="required">*</span></label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <small class="error-msg" id="error-gender"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile<span class="required">*</span></label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number">
+                        <small class="error-msg" id="error-mobile"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email<span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="example@domain.com">
+                        <small class="error-msg" id="error-email"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blood-group">Blood Group<span class="required">*</span></label>
+                        <select id="blood-group" name="bloodGroup">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <small class="error-msg" id="error-blood-group"></small>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="address">Address<span class="required">*</span></label>
+                        <textarea id="address" name="address" rows="2" placeholder="Enter full address"></textarea>
+                        <small class="error-msg" id="error-address"></small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" id="reset-btn" class="btn btn-outline">Clear</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Register Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Warning Modal -->
+    <div id="delete-modal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal-card modal-card-sm" role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-message">
+            <div class="modal-header">
+                <h2 id="delete-modal-title">Delete Patient</h2>
+                <button type="button" id="close-delete-modal-btn" class="modal-close" aria-label="Close delete warning">
+                    &times;
+                </button>
+            </div>
+
+            <div class="delete-warning-body">
+                <p id="delete-modal-message">Are you sure you want to delete this patient record? This action cannot be undone.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancel-delete-btn" class="btn btn-outline">Cancel</button>
+                <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/form.js"></script>
+</body>
+</html>

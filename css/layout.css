@@ -1,0 +1,464 @@
+/* Top Utility Bar */
+.top-bar {
+    background-color: var(--color-navy);
+    color: var(--color-white-soft);
+    font-size: var(--fs-xs);
+    padding: 0.65rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.top-bar-right {
+    font-weight: 500;
+    color: var(--color-white);
+}
+
+/* Main Sky-Blue Hero Container */
+.hero-wrapper {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem auto;
+    padding: 1.75rem clamp(1.5rem, 4vw, 4rem) 2.5rem;
+    background: linear-gradient(180deg, #608dac 0%, #51809e 100%);
+    color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hero);
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-wrapper::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 78rem);
+    aspect-ratio: 16 / 9;
+    background: url('../assets/hero-doctor-patient.jpg') right bottom / cover no-repeat;
+    pointer-events: none;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, transparent 25%, #000 46%),
+        linear-gradient(to bottom, transparent 0%, #000 10%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, transparent 25%, #000 46%),
+        linear-gradient(to bottom, transparent 0%, #000 10%);
+    mask-composite: intersect;
+}
+.navbar,
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Navbar inside Hero */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--fs-logo);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background-color: var(--color-white);
+    color: var(--color-sky-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-link {
+    padding: 0.45rem 1.15rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    color: var(--color-white-soft);
+    border: 1px solid transparent;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--color-white);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+    color: var(--color-white);
+    border-color: var(--color-white-border);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Hero Two-Column Content */
+.main-content {
+    flex:1 ;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding-top: 3.75rem;
+}
+
+.hero-eyebrow {
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--color-white-muted);
+    margin-bottom: 0.9rem;
+}
+
+.hero-left h1 {
+    font-size: var(--fs-h1);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.15rem;
+}
+
+.hero-description {
+    font-size: var(--fs-md);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-white-soft);
+    max-width: 480px;
+    margin-bottom: 2.25rem;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.hero-right {
+    min-height: 260px;
+}
+
+/* Dashboard Layout (patient.html) */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    padding: 1.5rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar .brand-logo {
+    font-size: 1.55rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--color-white-soft);
+    border-left: 3px solid transparent;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+}
+
+.sidebar-link.active {
+    background-color: rgba(103, 144, 181, 0.25);
+    color: var(--color-white);
+    border-left-color: var(--color-yellow);
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-sm);
+    color: var(--color-white-soft);
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sidebar-back-link:hover {
+    color: var(--color-white);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg);
+}
+
+.dashboard-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.dashboard-title-group h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    line-height: 1.25;
+}
+
+.dashboard-subtitle {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin-top: 0.2rem;
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 1.75rem 2rem;
+}
+
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+    .hero-wrapper::before {
+        right: -5rem;
+        opacity: 0.55;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 1.25rem;
+        gap: 1rem;
+    }
+
+    .sidebar-nav {
+        flex: 0;
+        flex-direction: row;
+    }
+
+    .sidebar-link {
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 0.45rem 0.85rem;
+    }
+
+    .sidebar-link.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--color-yellow);
+    }
+
+    .sidebar-footer {
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .dashboard-header {
+        padding: 1.15rem 1.25rem;
+    }
+
+    .dashboard-content {
+        padding: 1.25rem;
+    }
+
+    .hero-wrapper {
+        padding: 1.5rem 2rem 2.5rem;
+    }
+
+    .hero-wrapper::before {
+        width: 100%;
+        height: 100%;
+        right: 0;
+        aspect-ratio: auto;
+        background-position: 75% bottom;
+        opacity: 0.18;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr;
+        align-content: center;
+        padding-top: 2.25rem;
+    }
+
+    .hero-actions {
+        margin-bottom: 2.25rem;
+    }
+
+    .hero-right {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .brand-logo {
+        font-size: 1.5rem;
+    }
+
+    .sidebar {
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        padding: 0.85rem 1rem;
+    }
+
+    .dashboard-header {
+        padding: 1rem;
+    }
+
+    .dashboard-actions {
+        width: 100%;
+    }
+
+    .dashboard-actions .btn {
+        width: 100%;
+    }
+
+    .dashboard-content {
+        padding: 1rem;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        padding: 0.55rem 0.9rem;
+        font-size: 0.72rem;
+        gap: 0.25rem;
+        text-align: center;
+    }
+
+    .top-bar-left {
+        justify-content: center;
+        gap: 0.25rem 0.85rem;
+    }
+
+    .hero-wrapper {
+        width: calc(100% - 0.75rem);
+        margin: 0.375rem auto;
+        padding: 1.1rem 1rem 1.75rem;
+        border-radius: var(--radius-md);
+    }
+
+    .hero-wrapper::before {
+        background-position: center bottom;
+        opacity: 0.12;
+    }
+
+    .navbar {
+        gap: 0.75rem;
+    }
+
+    .logo-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 1.1rem;
+    }
+
+    .nav {
+        gap: 0.35rem;
+    }
+
+    .nav-link {
+        padding: 0.4rem 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    .main-content {
+        padding-top: 1.5rem;
+        align-content: start;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.8rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .hero-left h1 {
+        font-size: clamp(1.85rem, 8.5vw, 2.4rem);
+        margin-bottom: 0.85rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1.75rem;
+    }
+}
