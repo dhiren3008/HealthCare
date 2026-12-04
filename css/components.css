@@ -258,7 +258,7 @@
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: 1.5rem;
+    padding: 1.25rem;
     box-shadow: 0 4px 16px rgba(19, 27, 70, 0.05);
 }
 
@@ -301,10 +301,9 @@
 
 .patients-table {
     width: 100%;
-    min-width: 720px;
     border-collapse: collapse;
     text-align: left;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-xs);
 }
 
 .patients-table thead {
@@ -313,19 +312,36 @@
 }
 
 .patients-table th {
-    padding: 0.85rem 1rem;
-    font-size: var(--fs-xs);
+    padding: 0.75rem 0.5rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     white-space: nowrap;
 }
 
 .patients-table td {
-    padding: 0.85rem 1rem;
+    padding: 0.7rem 0.5rem;
     border-bottom: 1px solid var(--color-border);
     vertical-align: middle;
     color: var(--color-text);
+}
+
+/* Keep compact columns on one line while letting long names/emails wrap cleanly */
+.patients-table td:nth-child(1),
+.patients-table td:nth-child(3),
+.patients-table td:nth-child(4),
+.patients-table td:nth-child(5),
+.patients-table td:nth-child(7),
+.patients-table td:nth-child(8),
+.patients-table td:nth-child(9),
+.patients-table td:nth-child(10) {
+    white-space: nowrap;
+}
+
+.patients-table td:nth-child(6) {
+    overflow-wrap: anywhere;
+    min-width: 120px;
 }
 
 .patients-table tbody tr:last-child td {
@@ -355,12 +371,12 @@
 .table-actions {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
     white-space: nowrap;
 }
 
 .btn-sm {
-    padding: 0.4rem 0.85rem;
+    padding: 0.35rem 0.65rem;
     font-size: var(--fs-xs);
     font-weight: 600;
     border-radius: var(--radius-sm);
@@ -414,6 +430,90 @@
     margin-bottom: 0.5rem;
 }
 
+/* Stats Badges, Filter Bar, Status Pills & Pagination */
+.stats-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+}
+
+.filter-bar input[type="search"],
+.filter-bar select {
+    padding: 0.55rem 0.8rem;
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.filter-bar input[type="search"] {
+    flex: 1 1 210px;
+    min-width: 180px;
+}
+
+.filter-bar input[type="search"]:focus,
+.filter-bar select:focus {
+    outline: none;
+    border-color: var(--color-sky);
+    box-shadow: 0 0 0 3px rgba(103, 144, 181, 0.2);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-active {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.status-inactive {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+
+.pagination-bar[hidden] {
+    display: none;
+}
+
+.pagination-bar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
 @media (max-width: 600px) {
     .btn {
         min-height: 44px;
@@ -421,6 +521,13 @@
 
     .table-card {
         padding: 1rem;
+    }
+
+    .filter-bar input[type="search"],
+    .filter-bar select,
+    .filter-bar button {
+        width: 100%;
+        min-height: 42px;
     }
 
     .btn-sm {
