@@ -9,7 +9,7 @@
       "blood": "A-",
       "address": "asdkjaudgauyKFJgcbiyakjc",
       "status": "Active",
-      "registeredAt": "2026-11-01",
+      "registeredAt": "2026-11-03",
       "id": "quZWr1ObSPs"
     },
     {
@@ -44,6 +44,8 @@
       "email": "sid@gmail.com",
       "blood": "O+",
       "address": "12 MG Road, Pune, Maharashtra",
+      "status": "Active",
+      "registeredAt": "2026-11-05",
       "id": "pat004"
     },
     {
@@ -54,6 +56,8 @@
       "email": "yash@gmail.com",
       "blood": "A+",
       "address": "45 Navrangpura, Ahmedabad, Gujarat",
+      "status": "Active",
+      "registeredAt": "2026-11-06",
       "id": "pat005"
     },
     {
@@ -76,6 +80,8 @@
       "email": "rutuja@gmail.com",
       "blood": "AB+",
       "address": "22 Kothrud, Pune, Maharashtra",
+      "status": "Active",
+      "registeredAt": "2026-11-10",
       "id": "pat007"
     },
     {
@@ -86,6 +92,8 @@
       "email": "pc@gmail.com",
       "blood": "O-",
       "address": "19 Civil Lines, Jaipur, Rajasthan",
+      "status": "Inactive",
+      "registeredAt": "2026-11-12",
       "id": "pat008"
     },
     {
@@ -207,6 +215,42 @@
       "status": "Inactive",
       "registeredAt": "2026-12-02",
       "id": "pat018"
+    },
+    {
+      "fullName": "Vikram Kulkarni",
+      "age": "29",
+      "gender": "Male",
+      "mobile": "9820112233",
+      "email": "vikram.kulkarni@gmail.com",
+      "blood": "A+",
+      "address": "18 Deccan Gymkhana, Pune, Maharashtra",
+      "status": "Active",
+      "registeredAt": "2026-12-03",
+      "id": "pat019"
+    },
+    {
+      "fullName": "Sneha Patil",
+      "age": "34",
+      "gender": "Female",
+      "mobile": "9730445566",
+      "email": "sneha.patil@gmail.com",
+      "blood": "B+",
+      "address": "42 Tarabai Park, Kolhapur, Maharashtra",
+      "status": "Active",
+      "registeredAt": "2026-12-04",
+      "id": "pat020"
+    },
+    {
+      "fullName": "Test",
+      "age": "22",
+      "gender": "Female",
+      "mobile": "7499257741",
+      "email": "test@gmail.com",
+      "blood": "B+",
+      "address": "qwwdweedddsd",
+      "status": "Inactive",
+      "registeredAt": "2026-12-04",
+      "id": "GNeg-uWE2PY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
