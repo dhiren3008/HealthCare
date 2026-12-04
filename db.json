@@ -8,6 +8,8 @@
       "email": "dhi@gmail.com",
       "blood": "A-",
       "address": "asdkjaudgauyKFJgcbiyakjc",
+      "status": "Active",
+      "registeredAt": "2026-11-01",
       "id": "quZWr1ObSPs"
     },
     {
@@ -18,6 +20,8 @@
       "email": "ani@gmail.com",
       "blood": "A+",
       "address": "qwertysdfghzxcvbnqwertyxcvbnm12333333",
+      "status": "Active",
+      "registeredAt": "2026-11-03",
       "id": "8OFo5anoISk"
     },
     {
@@ -28,7 +32,181 @@
       "email": "prathamesh@gmail.com",
       "blood": "O-",
       "address": "ajdshfohsoefoiwhfsdfhskdfj",
+      "status": "Inactive",
+      "registeredAt": "2026-11-04",
       "id": "UZi0u28fl0U"
+    },
+    {
+      "fullName": "Siddant Sir",
+      "age": "24",
+      "gender": "Male",
+      "mobile": "9823456710",
+      "email": "sid@gmail.com",
+      "blood": "O+",
+      "address": "12 MG Road, Pune, Maharashtra",
+      "id": "pat004"
+    },
+    {
+      "fullName": "Yash Sir",
+      "age": "25",
+      "gender": "Male",
+      "mobile": "9876543210",
+      "email": "yash@gmail.com",
+      "blood": "A+",
+      "address": "45 Navrangpura, Ahmedabad, Gujarat",
+      "id": "pat005"
+    },
+    {
+      "fullName": "Rohan Deshmukh",
+      "age": "41",
+      "gender": "Male",
+      "mobile": "9765432109",
+      "email": "rohan.deshmukh@gmail.com",
+      "blood": "B+",
+      "address": "8 Rajarampuri, Kolhapur, Maharashtra",
+      "status": "Inactive",
+      "registeredAt": "2026-11-08",
+      "id": "pat006"
+    },
+    {
+      "fullName": "Rutuja Mam",
+      "age": "24",
+      "gender": "Female",
+      "mobile": "9123456780",
+      "email": "rutuja@gmail.com",
+      "blood": "AB+",
+      "address": "22 Kothrud, Pune, Maharashtra",
+      "id": "pat007"
+    },
+    {
+      "fullName": "PC Sir",
+      "age": "35",
+      "gender": "Male",
+      "mobile": "8899776655",
+      "email": "pc@gmail.com",
+      "blood": "O-",
+      "address": "19 Civil Lines, Jaipur, Rajasthan",
+      "id": "pat008"
+    },
+    {
+      "fullName": "Ananya Nair",
+      "age": "23",
+      "gender": "Female",
+      "mobile": "9012345678",
+      "email": "ananya.nair@gmail.com",
+      "blood": "B-",
+      "address": "14 Marine Drive, Kochi, Kerala",
+      "status": "Inactive",
+      "registeredAt": "2026-11-14",
+      "id": "pat009"
+    },
+    {
+      "fullName": "Kabir Verma",
+      "age": "36",
+      "gender": "Male",
+      "mobile": "7890123456",
+      "email": "kabir.verma@gmail.com",
+      "blood": "A+",
+      "address": "33 Gomti Nagar, Lucknow, Uttar Pradesh",
+      "status": "Active",
+      "registeredAt": "2026-11-16",
+      "id": "pat010"
+    },
+    {
+      "fullName": "Meera Joshi",
+      "age": "45",
+      "gender": "Female",
+      "mobile": "8765432190",
+      "email": "meera.joshi@gmail.com",
+      "blood": "O+",
+      "address": "7 Shivaji Nagar, Nagpur, Maharashtra",
+      "status": "Active",
+      "registeredAt": "2026-11-18",
+      "id": "pat011"
+    },
+    {
+      "fullName": "Arjun Mehta",
+      "age": "31",
+      "gender": "Male",
+      "mobile": "9988776655",
+      "email": "arjun.mehta@gmail.com",
+      "blood": "AB-",
+      "address": "51 Bandra West, Mumbai, Maharashtra",
+      "status": "Inactive",
+      "registeredAt": "2026-11-20",
+      "id": "pat012"
+    },
+    {
+      "fullName": "Kavya Iyer",
+      "age": "28",
+      "gender": "Female",
+      "mobile": "9845012345",
+      "email": "kavya.iyer@gmail.com",
+      "blood": "A-",
+      "address": "16 Indiranagar, Bengaluru, Karnataka",
+      "status": "Active",
+      "registeredAt": "2026-11-22",
+      "id": "pat013"
+    },
+    {
+      "fullName": "Siddharth Rao",
+      "age": "39",
+      "gender": "Male",
+      "mobile": "9654321098",
+      "email": "siddharth.rao@gmail.com",
+      "blood": "B+",
+      "address": "9 Banjara Hills, Hyderabad, Telangana",
+      "status": "Active",
+      "registeredAt": "2026-11-24",
+      "id": "pat014"
+    },
+    {
+      "fullName": "Nisha Gupta",
+      "age": "48",
+      "gender": "Female",
+      "mobile": "8123456790",
+      "email": "nisha.gupta@gmail.com",
+      "blood": "O-",
+      "address": "25 Salt Lake, Kolkata, West Bengal",
+      "status": "Inactive",
+      "registeredAt": "2026-11-26",
+      "id": "pat015"
+    },
+    {
+      "fullName": "Tanvi Chavan",
+      "age": "22",
+      "gender": "Other",
+      "mobile": "7012345689",
+      "email": "tanvi.chavan@gmail.com",
+      "blood": "AB+",
+      "address": "3 Shahupuri, Kolhapur, Maharashtra",
+      "status": "Active",
+      "registeredAt": "2026-11-28",
+      "id": "pat016"
+    },
+    {
+      "fullName": "Aditya Malhotra",
+      "age": "33",
+      "gender": "Male",
+      "mobile": "9811223344",
+      "email": "aditya.malhotra@gmail.com",
+      "blood": "B-",
+      "address": "64 Rohini Sector 7, New Delhi, Delhi",
+      "status": "Active",
+      "registeredAt": "2026-11-30",
+      "id": "pat017"
+    },
+    {
+      "fullName": "Diya Bansal",
+      "age": "30",
+      "gender": "Female",
+      "mobile": "6354123456",
+      "email": "diya.bansal@gmail.com",
+      "blood": "O+",
+      "address": "11 Sector 17, Chandigarh",
+      "status": "Inactive",
+      "registeredAt": "2026-12-02",
+      "id": "pat018"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

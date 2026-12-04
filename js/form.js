@@ -448,3 +448,5 @@ if (patientTbody) {
         }
     });
 }
+
+//filter, sort, slice, reduce, DOM rendering
