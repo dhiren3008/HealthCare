@@ -36,8 +36,23 @@ const listStatus = document.getElementById('list-status');
 //table
 const patientTbody = document.getElementById('patients-tbody');
 const patientCount = document.getElementById('patient-count');
+
+//count per gender
+const malePatientCount = document.getElementById('male-patient-count');
+const femalePatientCount = document.getElementById('female-patient-count');
+const otherPatientCount = document.getElementById('other-patient-count');
+
+
 const tableWrapper = document.getElementById('table-wrapper');
 const emptyState = document.getElementById('empty-state');
+const emptyStateTitle = document.getElementById('empty-state-title');
+const emptyStateText = document.getElementById('empty-state-text');
+
+//pagination
+const paginationBar = document.getElementById('pagination-bar');
+const prevPageBtn = document.getElementById('prev-page-btn');
+const pageInfo = document.getElementById('page-info');
+const nextPageBtn = document.getElementById('next-page-btn');
 
 const modalTitle = document.getElementById('modal-title');
 
@@ -53,10 +68,13 @@ const genderFilter =  document.getElementById('gender-filter');
 const bloodFilter =  document.getElementById('blood-filter');
 const statusFilter =  document.getElementById('status-filter');
 const sortSelect = document.getElementById('sort-select');
+const resetFiltersBtn = document.getElementById('reset-filters-btn');
 
 let patients = [];
 let editingId = null;
 let pendingDeleteId = null;
+let currentPage = 1;
+const pageSize = 6;
 
 function resetModalMode() {
     editingId = null;
@@ -318,22 +336,25 @@ async function loadPatient(){
     }
 }
 
-function renderTable(list) {
+function renderTable(list, startIndex = 0) {
     if (!patientTbody) return;
 
     patientTbody.innerHTML = '';
 
-    if (patientCount) {
-        patientCount.textContent = `${list.length} ${list.length === 1 ? 'Patient' : 'Patients'}`;
-    }
-
     if (list.length === 0) {
         tableWrapper.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
         emptyState.hidden = false;
+
+        if (patients.length === 0) {
+            if (emptyStateTitle) emptyStateTitle.textContent = 'No Data Found!';
+            if (emptyStateText) emptyStateText.textContent = 'No matching patients found. Try clearing your filters.';
+        }
         return;
     }
 
     tableWrapper.hidden = false;
+    if (paginationBar) paginationBar.hidden = false;
     emptyState.hidden = true;
 
     list.forEach((patient, index) => {
@@ -341,7 +362,7 @@ function renderTable(list) {
 
         //1. #
         const indexTd = document.createElement('td');
-        indexTd.textContent = index + 1;
+        indexTd.textContent = startIndex + index + 1;
 
         // 2. Full Name
         const nameTd = document.createElement('td');
@@ -526,28 +547,78 @@ if (patientTbody) {
     });
 
     searchInput.addEventListener('input', () => {
+        currentPage = 1;
         applyFilter();
     });
     genderFilter.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
     });
 
     bloodFilter.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
     });
 
     statusFilter.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
     });
 
     sortSelect.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
-    })
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        genderFilter.value = '';
+        bloodFilter.value = '';
+        statusFilter.value = '';
+        sortSelect.value = '';
+        currentPage = 1;
+        applyFilter();
+    });
+
+    prevPageBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            applyFilter();
+        }
+    });
+
+    nextPageBtn.addEventListener('click', () => {
+        currentPage++;
+        applyFilter();
+    });
 
     
 }
 
 //filter, sort, slice, reduce, DOM rendering
+function updateStats(list) {
+    const counts = list.reduce(
+        (acc, patient) => {
+            if (patient.gender === 'Male') {
+                acc.male++;
+            } else if (patient.gender === 'Female') {
+                acc.female++;
+            } else {
+                acc.other++;
+            }
+            return acc;
+        },
+        { male: 0, female: 0, other: 0 }
+    );
+
+    if (patientCount) {
+        patientCount.textContent = `${list.length} ${list.length === 1 ? 'Patient' : 'Patients'}`;
+    }
+    if (malePatientCount) malePatientCount.textContent = `${counts.male} Male`;
+    if (femalePatientCount) femalePatientCount.textContent = `${counts.female} Female`;
+    if (otherPatientCount) otherPatientCount.textContent = `${counts.other} Other`;
+}
+
 function applyFilter () {
     let filtered = [...patients];
 
@@ -594,5 +665,20 @@ function applyFilter () {
     }
 
 
-    renderTable(filtered);
+    updateStats(filtered);
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const paginatedList = filtered.slice(startIndex, endIndex);
+
+    if (pageInfo) pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+    if (prevPageBtn) prevPageBtn.disabled = currentPage === 1;
+    if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
+
+    renderTable(paginatedList, startIndex);
 }
