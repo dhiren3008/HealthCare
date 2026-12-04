@@ -48,7 +48,11 @@ const closeDeleteModalBtn = document.getElementById('close-delete-modal-btn');
 const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
 const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
 
- 
+const searchInput =  document.getElementById('search-input');
+const genderFilter =  document.getElementById('gender-filter');
+const bloodFilter =  document.getElementById('blood-filter');
+const statusFilter =  document.getElementById('status-filter');
+const sortSelect = document.getElementById('sort-select');
 
 let patients = [];
 let editingId = null;
@@ -120,6 +124,27 @@ ageInput.addEventListener('input', (e) => {
   e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
 });
 
+const liveClearFields = [
+  [fullNameInput, eFullName, 'input'],
+  [ageInput, eAge, 'input'],
+  [genderInput, eGender, 'change'],
+  [mobileInput, eMobile, 'input'],
+  [emailInput, eEmail, 'input'],
+  [bloodInput, eBlood, 'change'],
+  [addressInput, eAddress, 'input'],
+  [statusInput, eStatus, 'change'],
+];
+
+liveClearFields.forEach(([inputEl, errorEl, eventName]) => {
+  if (!inputEl) return;
+
+  inputEl.addEventListener(eventName, () => {
+    if (inputEl.value.trim() !== '') {
+      setError(errorEl, '');
+    }
+  });
+});
+
 
 function showStatus(el, message, type) {
     if (!el) return;
@@ -169,10 +194,18 @@ submitBtn.addEventListener('click', async (e) =>{
         setError(eGender, '');
     }
 
-    // 4. Mobile (10-digit Indian number)
+    // 4. Mobile (10-digit Indian number + duplicate check)
+    const mobileValue = mobileInput.value.trim();
     const mobileRegex = /^[6-9]\d{9}$/;
-    if (!mobileRegex.test(mobileInput.value.trim())) {
+    const isDuplicateMobile = patients.some(
+        (p) => p.mobile === mobileValue && String(p.id) !== String(editingId)
+    );
+
+    if (!mobileRegex.test(mobileValue)) {
         setError(eMobile, 'Please enter a valid 10-digit mobile number.');
+        isValid = false;
+    } else if (isDuplicateMobile) {
+        setError(eMobile, 'This mobile number is already registered.');
         isValid = false;
     } else {
         setError(eMobile, '');
@@ -248,9 +281,7 @@ submitBtn.addEventListener('click', async (e) =>{
 
             await response.json();
 
-            if (patientTbody) {
-                await loadPatient();
-            }
+            await loadPatient();
 
             if (isEditing) {
                 modal.hidden = true;
@@ -277,23 +308,26 @@ async function loadPatient(){
         } 
 
         patients = await response.json();
-        renderTable();
+
+        if (patientTbody) {
+            applyFilter();
+        }
     } catch (error) {
         console.error(error);
         showStatus(listStatus, 'Could not load patient. Make sure the server is runing.', 'error');
     }
 }
 
-function renderTable() {
+function renderTable(list) {
     if (!patientTbody) return;
 
     patientTbody.innerHTML = '';
 
     if (patientCount) {
-        patientCount.textContent = `${patients.length} ${patients.length === 1 ? 'Patient' : 'Patients'}`;
+        patientCount.textContent = `${list.length} ${list.length === 1 ? 'Patient' : 'Patients'}`;
     }
 
-    if (patients.length === 0) {
+    if (list.length === 0) {
         tableWrapper.hidden = true;
         emptyState.hidden = false;
         return;
@@ -302,7 +336,7 @@ function renderTable() {
     tableWrapper.hidden = false;
     emptyState.hidden = true;
 
-    patients.forEach((patient, index) => {
+    list.forEach((patient, index) => {
         const tr = document.createElement('tr');
 
         //1. #
@@ -378,10 +412,13 @@ function renderTable() {
     });
 }
 
+loadPatient();
+
+
 // Run only on patient.html (where the table exists)
 if (patientTbody) {
-    loadPatient();
 
+    
     function closeDeleteModal() {
         pendingDeleteId = null;
         if (deleteModal) {
@@ -487,6 +524,75 @@ if (patientTbody) {
             deleteModal.hidden = false;
         }
     });
+
+    searchInput.addEventListener('input', () => {
+        applyFilter();
+    });
+    genderFilter.addEventListener('change', () => {
+        applyFilter();
+    });
+
+    bloodFilter.addEventListener('change', () => {
+        applyFilter();
+    });
+
+    statusFilter.addEventListener('change', () => {
+        applyFilter();
+    });
+
+    sortSelect.addEventListener('change', () => {
+        applyFilter();
+    })
+
+    
 }
 
 //filter, sort, slice, reduce, DOM rendering
+function applyFilter () {
+    let filtered = [...patients];
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const genderTerm = genderFilter.value;
+    const bloodTerm = bloodFilter.value;
+    const statusTerm = statusFilter.value;
+    const sortTerm = sortSelect.value;
+
+
+    if (searchTerm !== '') {
+        filtered = filtered.filter(patient => {
+            return patient.fullName.toLowerCase().includes(searchTerm) || 
+                patient.mobile.includes(searchTerm);
+        });
+    }
+
+    if (genderTerm !== '') {
+        filtered = filtered.filter(patient => {
+            return patient.gender === genderTerm;
+        });
+    }
+
+    if (bloodTerm !== '') {
+        filtered = filtered.filter(patient => {
+            return patient.blood === bloodTerm;
+        });
+    }
+
+    if (statusTerm !== '') {
+        filtered = filtered.filter(patient => {
+            return patient.status === statusTerm;
+        });
+    }
+
+    if (sortTerm === 'name-asc') {
+        filtered = filtered.sort((a,b) => a.fullName.localeCompare(b.fullName));
+    } else if (sortTerm === 'name-desc') {
+        filtered = filtered.sort((a,b) => b.fullName.localeCompare(a.fullName));
+    } else if (sortTerm === 'date-desc') {
+        filtered = filtered.sort((a,b) => new Date(b.registeredAt) - new Date(a.registeredAt));
+    } else if (sortTerm === 'date-asc') {
+        filtered = filtered.sort((a,b) => new Date(a.registeredAt) - new Date(b.registeredAt));
+    }
+
+
+    renderTable(filtered);
+}
