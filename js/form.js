@@ -17,6 +17,7 @@ const eMobile = document.getElementById('error-mobile');
 const eEmail = document.getElementById('error-email');
 const eBlood = document.getElementById('error-blood-group');
 const eAddress = document.getElementById('error-address');
+const eStatus = document.getElementById('error-status');
 
 //input
 const fullNameInput = document.getElementById('full-name');
@@ -26,6 +27,7 @@ const mobileInput = document.getElementById('mobile');
 const emailInput = document.getElementById('email');
 const addressInput = document.getElementById('address');
 const bloodInput = document.getElementById('blood-group');
+const statusInput = document.getElementById('status');
 
 
 const formStatus = document.getElementById('form-status');
@@ -90,7 +92,8 @@ clearBtn.addEventListener('click', () => {
 
 
 function setError(errorEl, message) {
-  errorEl.textContent = message;
+    if (!errorEl) return;
+    errorEl.textContent = message;
 }
 
 function clearAllErrors() {
@@ -102,6 +105,7 @@ function clearAllErrors() {
     eEmail,
     eBlood,
     eAddress,
+    eStatus
   ];
 
   errorElements.forEach((errorEl) => setError(errorEl, ''));
@@ -199,7 +203,23 @@ submitBtn.addEventListener('click', async (e) =>{
         setError(eAddress, '');
     }
 
+    //8. Status 
+    if (statusInput) {
+        if (!statusInput.value.trim()) {
+            setError(eStatus, 'Please select the status')
+            isValid  = false;
+        } else {
+            setError(eStatus, '');
+        }
+    }
+
     if (isValid) {
+        const isEditing = editingId !== null;
+        const today = new Date().toISOString().split('T')[0];
+        const existingPatient = isEditing
+            ? patients.find((p) => String(p.id) === String(editingId))
+            : null;
+
         const patientData = {
             fullName: fullNameInput.value.trim(),
             age: ageInput.value.trim(),
@@ -207,10 +227,11 @@ submitBtn.addEventListener('click', async (e) =>{
             mobile: mobileInput.value.trim(),
             email: emailInput.value.trim(),
             blood: bloodInput.value.trim(),
-            address: addressInput.value.trim()
+            address: addressInput.value.trim(),
+            status: statusInput ? statusInput.value.trim() : 'Active',
+            registeredAt: existingPatient && existingPatient.registeredAt ? existingPatient.registeredAt : today
         };
 
-        const isEditing = editingId !== null;
         const url = isEditing ? `${DATA_URL}/${editingId}` : DATA_URL;
         const method = isEditing ? 'PUT' : 'POST';
 
@@ -316,7 +337,23 @@ function renderTable() {
         bloodBadge.textContent = patient.blood;
         bloodTd.appendChild(bloodBadge);
 
-        // 8. Actions (Edit & Delete buttons ready for steps 3 & 4)
+        //8. Status
+        const statusTd = document.createElement('td');
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'status-badge';
+        statusBadge.textContent = patient.status;
+        statusTd.appendChild(statusBadge);
+        if (patient.status === 'Active') {
+            statusBadge.classList.add('status-active');
+        } else {
+            statusBadge.classList.add('status-inactive');
+        }
+
+        //9. Date
+        const dateTd = document.createElement('td');
+        dateTd.textContent = patient.registeredAt;
+
+        // 10. Actions (Edit & Delete buttons ready for steps 3 & 4)
         const actionsTd = document.createElement('td');
         const actionsDiv = document.createElement('div');
         actionsDiv.className = 'table-actions';
@@ -336,7 +373,7 @@ function renderTable() {
         actionsDiv.append(editBtn, deleteBtn);
         actionsTd.appendChild(actionsDiv);
 
-        tr.append(indexTd, nameTd, ageTd, genderTd, mobileTd, emailTd, bloodTd, actionsTd);
+        tr.append(indexTd, nameTd, ageTd, genderTd, mobileTd, emailTd, bloodTd, statusTd, dateTd, actionsTd);
         patientTbody.appendChild(tr);
     });
 }
@@ -424,6 +461,9 @@ if (patientTbody) {
             emailInput.value = patient.email;
             bloodInput.value = patient.blood;
             addressInput.value = patient.address;
+            if (statusInput) {
+                statusInput.value = patient.status || 'Active';
+            }
 
             clearAllErrors();
             if (modalTitle) modalTitle.textContent = 'Edit Patient';
