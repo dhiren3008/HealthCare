@@ -263,6 +263,18 @@
       "status": "Active",
       "registeredAt": "2026-12-04",
       "id": "6EqcB3KjoIk"
+    },
+    {
+      "fullName": "hiren",
+      "age": "44",
+      "gender": "Male",
+      "mobile": "6523293214",
+      "email": "dhi@gmail.com",
+      "blood": "A-",
+      "address": "jewjiffi",
+      "status": "Active",
+      "registeredAt": "2026-12-04",
+      "id": "Onfsx0LHQwI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
