@@ -8,6 +8,14 @@ const doctorTbody = document.getElementById('doctors-tbody');
 const tableWrapper = document.getElementById('doctors-table-wrapper');
 const emptyState = document.getElementById('doctors-empty-state');
 
+// Total & specialization count badges
+const doctorTotalCount = document.getElementById('doctor-total-count');
+const cardiologyCount = document.getElementById('cardiology-count');
+const dermatologyCount = document.getElementById('dermatology-count');
+const neurologyCount = document.getElementById('neurology-count');
+const orthopedicsCount = document.getElementById('orthopedics-count');
+const pediatricsCount = document.getElementById('pediatrics-count');
+
 
 let doctors = [];
 
@@ -37,6 +45,7 @@ async function loadDoctors() {
         doctors = await response.json();
 
         if (doctorTbody) {
+            updateStats(doctors);
             renderDoctors(doctors);
         }
     } catch (error) {
@@ -126,6 +135,36 @@ function renderDoctors(list) {
         tr.append(indexTd, nameTd, specTd, expTd, qualTd, contactTd, emailTd, availTd, actionsTd);
         doctorTbody.appendChild(tr);
     });
+}
+
+// Count total doctors and doctors per specialization using reduce
+function updateStats(list) {
+    const counts = list.reduce(
+        (acc, doctor) => {
+            if (doctor.specialization === 'Cardiology') {
+                acc.cardiology++;
+            } else if (doctor.specialization === 'Dermatology') {
+                acc.dermatology++;
+            } else if (doctor.specialization === 'Neurology') {
+                acc.neurology++;
+            } else if (doctor.specialization === 'Orthopedics') {
+                acc.orthopedics++;
+            } else if (doctor.specialization === 'Pediatrics') {
+                acc.pediatrics++;
+            }
+            return acc;
+        },
+        { cardiology: 0, dermatology: 0, neurology: 0, orthopedics: 0, pediatrics: 0 }
+    );
+
+    if (doctorTotalCount) {
+        doctorTotalCount.textContent = `${list.length} ${list.length === 1 ? 'Doctor' : 'Doctors'}`;
+    }
+    if (cardiologyCount) cardiologyCount.textContent = `Cardiology: ${counts.cardiology}`;
+    if (dermatologyCount) dermatologyCount.textContent = `Dermatology: ${counts.dermatology}`;
+    if (neurologyCount) neurologyCount.textContent = `Neurology: ${counts.neurology}`;
+    if (orthopedicsCount) orthopedicsCount.textContent = `Orthopedics: ${counts.orthopedics}`;
+    if (pediatricsCount) pediatricsCount.textContent = `Pediatrics: ${counts.pediatrics}`;
 }
 
 loadDoctors();
