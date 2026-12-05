@@ -1,9 +1,8 @@
 // API endpoints in db.json
-const API_BASE =
-    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
-    window.location.port !== '3000'
-        ? 'http://localhost:3000'
-        : '';
+const isStaticPreview =
+    window.location.protocol === 'file:' ||
+    ['5500', '5501', '5502', '8080', '5173', '8000'].includes(window.location.port);
+const API_BASE = isStaticPreview ? 'http://localhost:3000' : '';
 const PATIENTS_URL = `${API_BASE}/patients`;
 const DOCTORS_URL = `${API_BASE}/doctors`;
 const APPOINTMENTS_URL = `${API_BASE}/appointments`;
