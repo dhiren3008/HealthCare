@@ -358,7 +358,12 @@
     background-color: rgba(103, 144, 181, 0.08);
 }
 
-/* Doctor table column wrapping rules */
+/* Doctor table column wrapping & compact spacing */
+.doctors-table th,
+.doctors-table td {
+    padding: 0.65rem 0.45rem;
+}
+
 .doctors-table td:nth-child(1),
 .doctors-table td:nth-child(3),
 .doctors-table td:nth-child(4),
@@ -368,9 +373,21 @@
     white-space: nowrap;
 }
 
+.doctors-table td:nth-child(2) {
+    min-width: 130px;
+}
+
+.doctors-table td:nth-child(5) {
+    min-width: 120px;
+}
+
 .doctors-table td:nth-child(7) {
     overflow-wrap: anywhere;
-    min-width: 140px;
+    min-width: 110px;
+}
+
+#specialization-stats:empty {
+    display: none;
 }
 
 .spec-badge {
