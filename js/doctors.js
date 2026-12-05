@@ -21,10 +21,18 @@ const searchInput = document.getElementById('doctor-search-input');
 const specializationFilter = document.getElementById('specialization-filter');
 const experienceFilter = document.getElementById('experience-filter');
 const availabilityFilter = document.getElementById('availability-filter');
+const sortSelect = document.getElementById('doctor-sort-select');
 const resetFiltersBtn = document.getElementById('reset-doctor-filters-btn');
 
+// Pagination
+const paginationBar = document.getElementById('pagination-bar');
+const prevPageBtn = document.getElementById('prev-page-btn');
+const pageInfo = document.getElementById('page-info');
+const nextPageBtn = document.getElementById('next-page-btn');
 
 let doctors = [];
+let currentPage = 1;
+const pageSize = 6;
 
 function showStatus(el, message, type) {
     if (!el) return;
@@ -57,23 +65,26 @@ async function loadDoctors() {
     } catch (error) {
         console.error(error);
         if (tableWrapper) tableWrapper.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
         showStatus(doctorListStatus, 'Could not load doctors. Make sure json-server is running (restart it if you just updated db.json).', 'error');
     }
 }
 
 // Render doctors into the table
-function renderDoctors(list) {
+function renderDoctors(list, startIndex = 0) {
     if (!doctorTbody) return;
 
     doctorTbody.innerHTML = '';
 
     if (list.length === 0) {
         tableWrapper.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
         emptyState.hidden = false;
         return;
     }
 
     tableWrapper.hidden = false;
+    if (paginationBar) paginationBar.hidden = false;
     emptyState.hidden = true;
 
     list.forEach((doctor, index) => {
@@ -81,7 +92,7 @@ function renderDoctors(list) {
 
         // 1. #
         const indexTd = document.createElement('td');
-        indexTd.textContent = index + 1;
+        indexTd.textContent = startIndex + index + 1;
 
         // 2. Name
         const nameTd = document.createElement('td');
@@ -175,24 +186,35 @@ function updateStats(list) {
 
 if (searchInput) {
     searchInput.addEventListener('input', () => {
+        currentPage = 1;
         applyFilter();
     });
 }
 
 if (specializationFilter) {
     specializationFilter.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
     });
 }
 
 if (experienceFilter) {
     experienceFilter.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
     });
 }
 
 if (availabilityFilter) {
     availabilityFilter.addEventListener('change', () => {
+        currentPage = 1;
+        applyFilter();
+    });
+}
+
+if (sortSelect) {
+    sortSelect.addEventListener('change', () => {
+        currentPage = 1;
         applyFilter();
     });
 }
@@ -203,6 +225,24 @@ if (resetFiltersBtn) {
         if (specializationFilter) specializationFilter.value = '';
         if (experienceFilter) experienceFilter.value = '';
         if (availabilityFilter) availabilityFilter.value = '';
+        if (sortSelect) sortSelect.value = '';
+        currentPage = 1;
+        applyFilter();
+    });
+}
+
+if (prevPageBtn) {
+    prevPageBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            applyFilter();
+        }
+    });
+}
+
+if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', () => {
+        currentPage++;
         applyFilter();
     });
 }
@@ -214,6 +254,7 @@ function applyFilter() {
     const specTerm = specializationFilter ? specializationFilter.value : '';
     const expTerm = experienceFilter ? experienceFilter.value : '';
     const availTerm = availabilityFilter ? availabilityFilter.value : '';
+    const sortTerm = sortSelect ? sortSelect.value : '';
 
     if (searchTerm !== '') {
         filtered = filtered.filter((doctor) => {
@@ -251,8 +292,28 @@ function applyFilter() {
         });
     }
 
+    if (sortTerm === 'exp-asc') {
+        filtered = filtered.sort((a, b) => a.experience - b.experience);
+    } else if (sortTerm === 'exp-desc') {
+        filtered = filtered.sort((a, b) => b.experience - a.experience);
+    }
+
     updateStats(filtered);
-    renderDoctors(filtered);
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const paginatedList = filtered.slice(startIndex, endIndex);
+
+    if (pageInfo) pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+    if (prevPageBtn) prevPageBtn.disabled = currentPage === 1;
+    if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
+
+    renderDoctors(paginatedList, startIndex);
 }
 
 loadDoctors();
