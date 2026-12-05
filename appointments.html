@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare | Appointments</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Dashboard Sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-logo">
+                    <span class="logo-icon" aria-hidden="true">+</span>
+                    <span class="logo-text">HealthCare</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Dashboard Navigation">
+                <a href="patient.html" class="sidebar-link">Patients</a>
+                <a href="doctors.html" class="sidebar-link">Doctors</a>
+                <a href="appointments.html" class="sidebar-link active">Appointments</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-back-link">&larr; Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- Right Main Content -->
+        <div class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-title-group">
+                    <h1>Appointments</h1>
+                    <p class="dashboard-subtitle">Book, manage, and track patient appointments</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button type="button" id="open-booking-btn" class="btn btn-primary">
+                        + Book Appointment
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <section class="table-card" aria-labelledby="appointments-heading">
+                    <div class="table-card-header">
+                        <h2 id="appointments-heading">All Appointments</h2>
+                    </div>
+
+                    <div id="appointment-list-status" class="form-status" role="status" aria-live="polite"></div>
+
+                    <div id="appointments-table-wrapper" class="table-responsive">
+                        <table id="appointments-table" class="appointments-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Type</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointments-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="appointments-empty-state" class="empty-state" hidden>
+                        <h3>No Appointments Found!</h3>
+                        <p>Click "+ Book Appointment" to schedule a new appointment.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Appointment Booking Popup Modal -->
+    <div id="booking-modal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+            <div class="modal-header">
+                <h2 id="booking-modal-title">Book Appointment</h2>
+                <button type="button" id="close-booking-modal-btn" class="modal-close" aria-label="Close booking form">
+                    &times;
+                </button>
+            </div>
+
+            <div id="booking-form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <form id="booking-form" class="regs-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patient-select">Patient<span class="required">*</span></label>
+                        <select id="patient-select" name="patientId">
+                            <option value="">Select Patient</option>
+                        </select>
+                        <small class="error-msg" id="error-patient"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctor-select">Doctor<span class="required">*</span></label>
+                        <select id="doctor-select" name="doctorId">
+                            <option value="">Select Doctor</option>
+                        </select>
+                        <small class="error-msg" id="error-doctor"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointment-date">Date<span class="required">*</span></label>
+                        <input type="date" id="appointment-date" name="date">
+                        <small class="error-msg" id="error-date"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointment-time">Time<span class="required">*</span></label>
+                        <select id="appointment-time" name="time">
+                            <option value="">Select Time Slot</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="09:30">09:30 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="10:30">10:30 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="14:30">02:30 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="15:30">03:30 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="16:30">04:30 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                        </select>
+                        <small class="error-msg" id="error-time"></small>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="appointment-type">Appointment Type<span class="required">*</span></label>
+                        <select id="appointment-type" name="type">
+                            <option value="">Select Type</option>
+                            <option value="New Consultation">New Consultation</option>
+                            <option value="Follow-up">Follow-up</option>
+                        </select>
+                        <small class="error-msg" id="error-type"></small>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="appointment-reason">Reason<span class="required">*</span></label>
+                        <textarea id="appointment-reason" name="reason" rows="3" placeholder="Enter reason for appointment"></textarea>
+                        <small class="error-msg" id="error-reason"></small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" id="clear-booking-btn" class="btn btn-outline">Clear</button>
+                    <button type="submit" id="submit-booking-btn" class="btn btn-primary">Book Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/appointments.js"></script>
+</body>
+</html>

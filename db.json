@@ -379,5 +379,67 @@
       "available": true
     }
   ],
+  "appointments": [
+    {
+      "id": "apt001",
+      "patientId": "pat004",
+      "doctorId": "doc001",
+      "date": "2026-12-05",
+      "time": "09:30",
+      "type": "New Consultation",
+      "reason": "Routine chest checkup and ECG",
+      "status": "Completed"
+    },
+    {
+      "id": "apt002",
+      "patientId": "pat007",
+      "doctorId": "doc003",
+      "date": "2026-12-05",
+      "time": "10:30",
+      "type": "Follow-up",
+      "reason": "Migraine medication review",
+      "status": "Scheduled"
+    },
+    {
+      "id": "apt003",
+      "patientId": "pat005",
+      "doctorId": "doc004",
+      "date": "2026-12-05",
+      "time": "11:30",
+      "type": "New Consultation",
+      "reason": "Knee pain after jogging",
+      "status": "Cancelled"
+    },
+    {
+      "id": "apt004",
+      "patientId": "pat013",
+      "doctorId": "doc007",
+      "date": "2026-12-05",
+      "time": "15:00",
+      "type": "Follow-up",
+      "reason": "Skin allergy follow-up",
+      "status": "Scheduled"
+    },
+    {
+      "id": "apt005",
+      "patientId": "pat019",
+      "doctorId": "doc006",
+      "date": "2026-12-07",
+      "time": "10:00",
+      "type": "New Consultation",
+      "reason": "Blood pressure consultation",
+      "status": "Scheduled"
+    },
+    {
+      "id": "apt006",
+      "patientId": "pat020",
+      "doctorId": "doc010",
+      "date": "2026-12-07",
+      "time": "14:30",
+      "type": "Follow-up",
+      "reason": "Follow-up test report review",
+      "status": "Scheduled"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

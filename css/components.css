@@ -300,7 +300,8 @@
 }
 
 .patients-table,
-.doctors-table {
+.doctors-table,
+.appointments-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
@@ -308,13 +309,15 @@
 }
 
 .patients-table thead,
-.doctors-table thead {
+.doctors-table thead,
+.appointments-table thead {
     background-color: var(--color-navy);
     color: var(--color-white);
 }
 
 .patients-table th,
-.doctors-table th {
+.doctors-table th,
+.appointments-table th {
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     font-weight: 600;
@@ -324,7 +327,8 @@
 }
 
 .patients-table td,
-.doctors-table td {
+.doctors-table td,
+.appointments-table td {
     padding: 0.7rem 0.5rem;
     border-bottom: 1px solid var(--color-border);
     vertical-align: middle;
@@ -349,13 +353,29 @@
 }
 
 .patients-table tbody tr:last-child td,
-.doctors-table tbody tr:last-child td {
+.doctors-table tbody tr:last-child td,
+.appointments-table tbody tr:last-child td {
     border-bottom: none;
 }
 
 .patients-table tbody tr:hover,
-.doctors-table tbody tr:hover {
+.doctors-table tbody tr:hover,
+.appointments-table tbody tr:hover {
     background-color: rgba(103, 144, 181, 0.08);
+}
+
+/* Appointments table column spacing */
+.appointments-table td:nth-child(1),
+.appointments-table td:nth-child(4),
+.appointments-table td:nth-child(5),
+.appointments-table td:nth-child(6),
+.appointments-table td:nth-child(8),
+.appointments-table td:nth-child(9) {
+    white-space: nowrap;
+}
+
+.appointments-table td:nth-child(7) {
+    min-width: 150px;
 }
 
 /* Doctor table column wrapping & compact spacing */
@@ -588,6 +608,11 @@
 .status-inactive {
     background-color: var(--color-error-bg);
     color: var(--color-error);
+}
+
+.status-scheduled {
+    background-color: rgba(103, 144, 181, 0.16);
+    color: var(--color-navy);
 }
 
 .pagination-bar {
