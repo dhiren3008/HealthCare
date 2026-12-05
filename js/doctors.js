@@ -16,6 +16,13 @@ const neurologyCount = document.getElementById('neurology-count');
 const orthopedicsCount = document.getElementById('orthopedics-count');
 const pediatricsCount = document.getElementById('pediatrics-count');
 
+// Search & filters
+const searchInput = document.getElementById('doctor-search-input');
+const specializationFilter = document.getElementById('specialization-filter');
+const experienceFilter = document.getElementById('experience-filter');
+const availabilityFilter = document.getElementById('availability-filter');
+const resetFiltersBtn = document.getElementById('reset-doctor-filters-btn');
+
 
 let doctors = [];
 
@@ -45,8 +52,7 @@ async function loadDoctors() {
         doctors = await response.json();
 
         if (doctorTbody) {
-            updateStats(doctors);
-            renderDoctors(doctors);
+            applyFilter();
         }
     } catch (error) {
         console.error(error);
@@ -165,6 +171,88 @@ function updateStats(list) {
     if (neurologyCount) neurologyCount.textContent = `Neurology: ${counts.neurology}`;
     if (orthopedicsCount) orthopedicsCount.textContent = `Orthopedics: ${counts.orthopedics}`;
     if (pediatricsCount) pediatricsCount.textContent = `Pediatrics: ${counts.pediatrics}`;
+}
+
+if (searchInput) {
+    searchInput.addEventListener('input', () => {
+        applyFilter();
+    });
+}
+
+if (specializationFilter) {
+    specializationFilter.addEventListener('change', () => {
+        applyFilter();
+    });
+}
+
+if (experienceFilter) {
+    experienceFilter.addEventListener('change', () => {
+        applyFilter();
+    });
+}
+
+if (availabilityFilter) {
+    availabilityFilter.addEventListener('change', () => {
+        applyFilter();
+    });
+}
+
+if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (specializationFilter) specializationFilter.value = '';
+        if (experienceFilter) experienceFilter.value = '';
+        if (availabilityFilter) availabilityFilter.value = '';
+        applyFilter();
+    });
+}
+
+function applyFilter() {
+    let filtered = [...doctors];
+
+    const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    const specTerm = specializationFilter ? specializationFilter.value : '';
+    const expTerm = experienceFilter ? experienceFilter.value : '';
+    const availTerm = availabilityFilter ? availabilityFilter.value : '';
+
+    if (searchTerm !== '') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.name.toLowerCase().includes(searchTerm);
+        });
+    }
+
+    if (specTerm !== '') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.specialization === specTerm;
+        });
+    }
+
+    if (expTerm === '0-5') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.experience >= 0 && doctor.experience <= 5;
+        });
+    } else if (expTerm === '6-10') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.experience >= 6 && doctor.experience <= 10;
+        });
+    } else if (expTerm === '10+') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.experience > 10;
+        });
+    }
+
+    if (availTerm === 'available') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.available === true;
+        });
+    } else if (availTerm === 'unavailable') {
+        filtered = filtered.filter((doctor) => {
+            return doctor.available === false;
+        });
+    }
+
+    updateStats(filtered);
+    renderDoctors(filtered);
 }
 
 loadDoctors();
