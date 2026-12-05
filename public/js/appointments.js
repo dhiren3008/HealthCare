@@ -89,11 +89,19 @@ function clearAllErrors() {
     showStatus(formStatus, '');
 }
 
+// Sets the date picker minimum to today's local date so past dates cannot be selected
+function setMinBookingDate() {
+    if (dateInput) {
+        dateInput.min = getLocalTodayDate();
+    }
+}
+
 // Resets the modal back to fresh booking mode
 function resetBookingForm() {
     editingId = null;
     bookingForm.reset();
     clearAllErrors();
+    setMinBookingDate();
     if (bookingModalTitle) bookingModalTitle.textContent = 'Book Appointment';
     if (submitBookingBtn) submitBookingBtn.textContent = 'Book Appointment';
 }
@@ -211,8 +219,12 @@ if (bookingForm) {
             setError(eDoctor, '');
         }
 
+        const today = getLocalTodayDate();
         if (!date) {
             setError(eDate, 'Please select a date.');
+            isValid = false;
+        } else if (date < today) {
+            setError(eDate, 'Please select today or a future date.');
             isValid = false;
         } else {
             setError(eDate, '');
@@ -239,7 +251,7 @@ if (bookingForm) {
             setError(eReason, '');
         }
 
-        if (doctorId && date && time && hasSlotConflict(doctorId, date, time)) {
+        if (doctorId && date && date >= today && time && hasSlotConflict(doctorId, date, time)) {
             setError(eTime, 'This slot is already booked for the selected doctor.');
             showStatus(formStatus, 'Slot conflict: Please choose another doctor, date, or time.', 'error');
             isValid = false;
@@ -596,6 +608,7 @@ if (appointmentsTbody) {
             reasonInput.value = apt.reason;
 
             clearAllErrors();
+            setMinBookingDate();
             if (bookingModalTitle) bookingModalTitle.textContent = 'Reschedule Appointment';
             if (submitBookingBtn) submitBookingBtn.textContent = 'Update Appointment';
             bookingModal.hidden = false;
@@ -656,4 +669,5 @@ async function loadAllData() {
 }
 
 // Initial load when the page opens
+setMinBookingDate();
 loadAllData();

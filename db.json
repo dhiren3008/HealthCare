@@ -421,14 +421,14 @@
       "status": "Cancelled"
     },
     {
-      "id": "apt005",
       "patientId": "pat019",
       "doctorId": "doc006",
-      "date": "2026-12-07",
+      "date": "2026-12-01",
       "time": "10:00",
       "type": "New Consultation",
       "reason": "Blood pressure consultation",
-      "status": "Scheduled"
+      "status": "Scheduled",
+      "id": "apt005"
     },
     {
       "id": "apt006",
@@ -439,6 +439,16 @@
       "type": "Follow-up",
       "reason": "Follow-up test report review",
       "status": "Scheduled"
+    },
+    {
+      "patientId": "quZWr1ObSPs",
+      "doctorId": "doc001",
+      "date": "2026-12-16",
+      "time": "10:00",
+      "type": "New Consultation",
+      "reason": "zdfasdasdasda",
+      "status": "Scheduled",
+      "id": "Lf5hEi-mChc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
