@@ -1,14 +1,15 @@
+// API endpoint for doctors records in db.json
 const DOCTORS_URL = 'http://localhost:3000/doctors';
 
-// Status banner
+// Status banner element for server/load feedback
 const doctorListStatus = document.getElementById('doctor-list-status');
 
-// Table & empty state
+// Table & empty state elements
 const doctorTbody = document.getElementById('doctors-tbody');
 const tableWrapper = document.getElementById('doctors-table-wrapper');
 const emptyState = document.getElementById('doctors-empty-state');
 
-// Total & specialization count badges
+// Total & specialization count badge elements
 const doctorTotalCount = document.getElementById('doctor-total-count');
 const cardiologyCount = document.getElementById('cardiology-count');
 const dermatologyCount = document.getElementById('dermatology-count');
@@ -16,7 +17,7 @@ const neurologyCount = document.getElementById('neurology-count');
 const orthopedicsCount = document.getElementById('orthopedics-count');
 const pediatricsCount = document.getElementById('pediatrics-count');
 
-// Search & filters
+// Search, filter, sort, and reset control elements
 const searchInput = document.getElementById('doctor-search-input');
 const specializationFilter = document.getElementById('specialization-filter');
 const experienceFilter = document.getElementById('experience-filter');
@@ -24,16 +25,18 @@ const availabilityFilter = document.getElementById('availability-filter');
 const sortSelect = document.getElementById('doctor-sort-select');
 const resetFiltersBtn = document.getElementById('reset-doctor-filters-btn');
 
-// Pagination
+// Pagination bar control elements
 const paginationBar = document.getElementById('pagination-bar');
 const prevPageBtn = document.getElementById('prev-page-btn');
 const pageInfo = document.getElementById('page-info');
 const nextPageBtn = document.getElementById('next-page-btn');
 
+// Master doctors list (kept untouched) and pagination state
 let doctors = [];
 let currentPage = 1;
 const pageSize = 6;
 
+// Displays or clears a success/error banner message in the given status element
 function showStatus(el, message, type) {
     if (!el) return;
     el.textContent = message;
@@ -48,7 +51,7 @@ function showStatus(el, message, type) {
     }
 }
 
-// Fetch doctors from db.json
+// Fetches all doctor records from json-server once on load and triggers the display pipeline
 async function loadDoctors() {
     try {
         const response = await fetch(DOCTORS_URL);
@@ -70,7 +73,7 @@ async function loadDoctors() {
     }
 }
 
-// Render doctors into the table
+// Renders the current page of doctor rows into the table, or shows empty state when no matches exist
 function renderDoctors(list, startIndex = 0) {
     if (!doctorTbody) return;
 
@@ -154,7 +157,7 @@ function renderDoctors(list, startIndex = 0) {
     });
 }
 
-// Count total doctors and doctors per specialization using reduce
+// Calculates total and specialization-wise doctor counts using reduce() and updates header badges
 function updateStats(list) {
     const counts = list.reduce(
         (acc, doctor) => {
@@ -184,6 +187,7 @@ function updateStats(list) {
     if (pediatricsCount) pediatricsCount.textContent = `Pediatrics: ${counts.pediatrics}`;
 }
 
+// Feature: Live search by doctor name (resets to page 1 so results start from top)
 if (searchInput) {
     searchInput.addEventListener('input', () => {
         currentPage = 1;
@@ -191,6 +195,7 @@ if (searchInput) {
     });
 }
 
+// Feature: Filter by specialization dropdown
 if (specializationFilter) {
     specializationFilter.addEventListener('change', () => {
         currentPage = 1;
@@ -198,6 +203,7 @@ if (specializationFilter) {
     });
 }
 
+// Feature: Filter by experience range dropdown
 if (experienceFilter) {
     experienceFilter.addEventListener('change', () => {
         currentPage = 1;
@@ -205,6 +211,7 @@ if (experienceFilter) {
     });
 }
 
+// Feature: Filter by availability status dropdown
 if (availabilityFilter) {
     availabilityFilter.addEventListener('change', () => {
         currentPage = 1;
@@ -212,6 +219,7 @@ if (availabilityFilter) {
     });
 }
 
+// Feature: Sort doctors by years of experience
 if (sortSelect) {
     sortSelect.addEventListener('change', () => {
         currentPage = 1;
@@ -219,6 +227,7 @@ if (sortSelect) {
     });
 }
 
+// Feature: Reset all search, filter, and sort controls back to default
 if (resetFiltersBtn) {
     resetFiltersBtn.addEventListener('click', () => {
         if (searchInput) searchInput.value = '';
@@ -231,6 +240,7 @@ if (resetFiltersBtn) {
     });
 }
 
+// Feature: Pagination controls to step backward and forward across pages
 if (prevPageBtn) {
     prevPageBtn.addEventListener('click', () => {
         if (currentPage > 1) {
@@ -247,6 +257,7 @@ if (nextPageBtn) {
     });
 }
 
+// Runs the full search -> filter -> sort -> stats -> paginate -> render pipeline without modifying original data
 function applyFilter() {
     let filtered = [...doctors];
 
@@ -256,18 +267,21 @@ function applyFilter() {
     const availTerm = availabilityFilter ? availabilityFilter.value : '';
     const sortTerm = sortSelect ? sortSelect.value : '';
 
+    // 1. Search by doctor name
     if (searchTerm !== '') {
         filtered = filtered.filter((doctor) => {
             return doctor.name.toLowerCase().includes(searchTerm);
         });
     }
 
+    // 2. Filter by specialization
     if (specTerm !== '') {
         filtered = filtered.filter((doctor) => {
             return doctor.specialization === specTerm;
         });
     }
 
+    // 3. Filter by experience range
     if (expTerm === '0-5') {
         filtered = filtered.filter((doctor) => {
             return doctor.experience >= 0 && doctor.experience <= 5;
@@ -282,6 +296,7 @@ function applyFilter() {
         });
     }
 
+    // 4. Filter by availability status
     if (availTerm === 'available') {
         filtered = filtered.filter((doctor) => {
             return doctor.available === true;
@@ -292,14 +307,17 @@ function applyFilter() {
         });
     }
 
+    // 5. Sort by years of experience
     if (sortTerm === 'exp-asc') {
         filtered = filtered.sort((a, b) => a.experience - b.experience);
     } else if (sortTerm === 'exp-desc') {
         filtered = filtered.sort((a, b) => b.experience - a.experience);
     }
 
+    // 6. Update total and specialization-wise counts for the filtered list
     updateStats(filtered);
 
+    // 7. Slice the filtered list for the current page and render the table
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
     if (currentPage > totalPages) {
         currentPage = totalPages;
@@ -316,4 +334,5 @@ function applyFilter() {
     renderDoctors(paginatedList, startIndex);
 }
 
+// Initial fetch when the page loads
 loadDoctors();
