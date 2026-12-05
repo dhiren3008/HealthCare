@@ -31,6 +31,22 @@ const prevPageBtn = document.getElementById('prev-page-btn');
 const pageInfo = document.getElementById('page-info');
 const nextPageBtn = document.getElementById('next-page-btn');
 
+//View details modal
+
+//opne/close
+const detailModal = document.getElementById('doctor-detail-modal');
+const closeModalBtn = document.getElementById('close-doctor-modal-btn');
+const closeModalFooterBtn = document.getElementById('close-doctor-modal-footer-btn');
+
+//details
+const detailName = document.getElementById('detail-name')
+const detailSpecialization = document.getElementById('detail-specialization')
+const detailExperience = document.getElementById('detail-experience')
+const detailAvailable = document.getElementById('detail-availability')
+const detailQualification = document.getElementById('detail-qualification')
+const detailContact = document.getElementById('detail-contact')
+const detailemail = document.getElementById('detail-email')
+
 // Master doctors list (kept untouched) and pagination state
 let doctors = [];
 let currentPage = 1;
@@ -332,6 +348,60 @@ function applyFilter() {
     if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
 
     renderDoctors(paginatedList, startIndex);
+}
+
+// Hides the doctor detail modal
+function closeDetailModal() {
+    if (detailModal) {
+        detailModal.hidden = true;
+    }
+}
+
+// Feature: Close doctor detail modal via X button, footer Close button, backdrop click, or Escape key
+if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', closeDetailModal);
+}
+
+if (closeModalFooterBtn) {
+    closeModalFooterBtn.addEventListener('click', closeDetailModal);
+}
+
+if (detailModal) {
+    detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) {
+            closeDetailModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !detailModal.hidden) {
+            closeDetailModal();
+        }
+    });
+}
+
+// Feature: Open doctor detail modal using event delegation on View buttons inside the table body
+if (doctorTbody) {
+    doctorTbody.addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('.btn-view');
+        if (!viewBtn) return;
+
+        const id = viewBtn.dataset.id;
+        const doctor = doctors.find((d) => String(d.id) === String(id));
+        if (!doctor) return;
+
+        if (detailName) detailName.textContent = doctor.name;
+        if (detailSpecialization) detailSpecialization.textContent = doctor.specialization;
+        if (detailExperience) detailExperience.textContent = `${doctor.experience} Years`;
+        if (detailAvailable) detailAvailable.textContent = doctor.available ? 'Available' : 'Unavailable';
+        if (detailQualification) detailQualification.textContent = doctor.qualification;
+        if (detailContact) detailContact.textContent = doctor.contact;
+        if (detailemail) detailemail.textContent = doctor.email;
+
+        if (detailModal) {
+            detailModal.hidden = false;
+        }
+    });
 }
 
 // Initial fetch when the page loads
