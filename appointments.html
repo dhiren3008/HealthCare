@@ -49,6 +49,12 @@
                 <section class="table-card" aria-labelledby="appointments-heading">
                     <div class="table-card-header">
                         <h2 id="appointments-heading">All Appointments</h2>
+                        <div class="stats-badges">
+                            <span id="today-scheduled-count" class="count-badge">Today Scheduled: 0</span>
+                            <span id="today-completed-count" class="count-badge">Today Completed: 0</span>
+                            <span id="today-cancelled-count" class="count-badge">Today Cancelled: 0</span>
+                            <span id="today-total-count" class="count-badge count-badge-total">Today: 0</span>
+                        </div>
                     </div>
 
                     <div id="appointment-list-status" class="form-status" role="status" aria-live="polite"></div>
@@ -161,6 +167,27 @@
                     <button type="submit" id="submit-booking-btn" class="btn btn-primary">Book Appointment</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Cancel Confirmation Warning Modal -->
+    <div id="cancel-modal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal-card modal-card-sm" role="alertdialog" aria-modal="true" aria-labelledby="cancel-modal-title" aria-describedby="cancel-modal-message">
+            <div class="modal-header">
+                <h2 id="cancel-modal-title">Cancel Appointment</h2>
+                <button type="button" id="close-cancel-modal-btn" class="modal-close" aria-label="Close cancel confirmation">
+                    &times;
+                </button>
+            </div>
+
+            <div class="delete-warning-body">
+                <p id="cancel-modal-message">Are you sure you want to cancel this appointment? This action cannot be undone.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="keep-appointment-btn" class="btn btn-outline">Keep Appointment</button>
+                <button type="button" id="confirm-cancel-btn" class="btn btn-danger">Yes, Cancel</button>
+            </div>
         </div>
     </div>
 

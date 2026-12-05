@@ -398,7 +398,7 @@
       "time": "10:30",
       "type": "Follow-up",
       "reason": "Migraine medication review",
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": "apt003",
@@ -418,7 +418,7 @@
       "time": "15:00",
       "type": "Follow-up",
       "reason": "Skin allergy follow-up",
-      "status": "Scheduled"
+      "status": "Cancelled"
     },
     {
       "id": "apt005",
