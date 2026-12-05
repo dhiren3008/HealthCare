@@ -299,19 +299,22 @@
     display: none;
 }
 
-.patients-table {
+.patients-table,
+.doctors-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
     font-size: var(--fs-xs);
 }
 
-.patients-table thead {
+.patients-table thead,
+.doctors-table thead {
     background-color: var(--color-navy);
     color: var(--color-white);
 }
 
-.patients-table th {
+.patients-table th,
+.doctors-table th {
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     font-weight: 600;
@@ -320,7 +323,8 @@
     white-space: nowrap;
 }
 
-.patients-table td {
+.patients-table td,
+.doctors-table td {
     padding: 0.7rem 0.5rem;
     border-bottom: 1px solid var(--color-border);
     vertical-align: middle;
@@ -344,12 +348,93 @@
     min-width: 120px;
 }
 
-.patients-table tbody tr:last-child td {
+.patients-table tbody tr:last-child td,
+.doctors-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-.patients-table tbody tr:hover {
+.patients-table tbody tr:hover,
+.doctors-table tbody tr:hover {
     background-color: rgba(103, 144, 181, 0.08);
+}
+
+/* Doctor table column wrapping rules */
+.doctors-table td:nth-child(1),
+.doctors-table td:nth-child(3),
+.doctors-table td:nth-child(4),
+.doctors-table td:nth-child(6),
+.doctors-table td:nth-child(8),
+.doctors-table td:nth-child(9) {
+    white-space: nowrap;
+}
+
+.doctors-table td:nth-child(7) {
+    overflow-wrap: anywhere;
+    min-width: 140px;
+}
+
+.spec-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(103, 144, 181, 0.16);
+    color: var(--color-navy);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.count-badge-total {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+.btn-view {
+    background-color: rgba(103, 144, 181, 0.18);
+    color: var(--color-navy);
+    border: 1px solid rgba(103, 144, 181, 0.45);
+}
+
+.btn-view:hover {
+    background-color: var(--color-sky);
+    border-color: var(--color-sky);
+    color: var(--color-white);
+}
+
+/* Doctor Detail Modal Grid */
+.doctor-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem 1.25rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.detail-item-full {
+    grid-column: 1 / -1;
+}
+
+.detail-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+}
+
+.detail-value {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-navy);
+    overflow-wrap: anywhere;
 }
 
 .patient-name-cell {
@@ -563,7 +648,8 @@
         height: 44px;
     }
 
-    .form-grid {
+    .form-grid,
+    .doctor-detail-grid {
         grid-template-columns: 1fr;
         gap: 0.65rem;
     }

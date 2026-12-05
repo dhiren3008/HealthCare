@@ -277,5 +277,107 @@
       "id": "Onfsx0LHQwI"
     }
   ],
+  "doctors": [
+    {
+      "id": "doc001",
+      "name": "Dr. Aarav Sharma",
+      "specialization": "Cardiology",
+      "experience": 12,
+      "qualification": "MBBS, MD (Cardiology)",
+      "contact": "9823011223",
+      "email": "aarav.sharma@healthcare.in",
+      "available": true
+    },
+    {
+      "id": "doc002",
+      "name": "Dr. Priya Deshmukh",
+      "specialization": "Dermatology",
+      "experience": 4,
+      "qualification": "MBBS, DDVL",
+      "contact": "9765432180",
+      "email": "priya.deshmukh@healthcare.in",
+      "available": false
+    },
+    {
+      "id": "doc003",
+      "name": "Dr. Rohan Kulkarni",
+      "specialization": "Neurology",
+      "experience": 8,
+      "qualification": "MBBS, DM (Neurology)",
+      "contact": "9890123456",
+      "email": "rohan.kulkarni@healthcare.in",
+      "available": true
+    },
+    {
+      "id": "doc004",
+      "name": "Dr. Sneha Nair",
+      "specialization": "Orthopedics",
+      "experience": 15,
+      "qualification": "MBBS, MS (Orthopedics)",
+      "contact": "9123456790",
+      "email": "sneha.nair@healthcare.in",
+      "available": true
+    },
+    {
+      "id": "doc005",
+      "name": "Dr. Vikram Joshi",
+      "specialization": "Pediatrics",
+      "experience": 3,
+      "qualification": "MBBS, DCH",
+      "contact": "9988776611",
+      "email": "vikram.joshi@healthcare.in",
+      "available": false
+    },
+    {
+      "id": "doc006",
+      "name": "Dr. Ananya Mehta",
+      "specialization": "Cardiology",
+      "experience": 9,
+      "qualification": "MBBS, DNB (Cardiology)",
+      "contact": "9845098765",
+      "email": "ananya.mehta@healthcare.in",
+      "available": true
+    },
+    {
+      "id": "doc007",
+      "name": "Dr. Kabir Verma",
+      "specialization": "Dermatology",
+      "experience": 7,
+      "qualification": "MBBS, MD (Dermatology)",
+      "contact": "9811223344",
+      "email": "kabir.verma@healthcare.in",
+      "available": true
+    },
+    {
+      "id": "doc008",
+      "name": "Dr. Meera Iyer",
+      "specialization": "Neurology",
+      "experience": 18,
+      "qualification": "MBBS, MD, DM (Neurology)",
+      "contact": "9730445566",
+      "email": "meera.iyer@healthcare.in",
+      "available": false
+    },
+    {
+      "id": "doc009",
+      "name": "Dr. Siddharth Rao",
+      "specialization": "Orthopedics",
+      "experience": 2,
+      "qualification": "MBBS, D.Ortho",
+      "contact": "9654321098",
+      "email": "siddharth.rao@healthcare.in",
+      "available": true
+    },
+    {
+      "id": "doc010",
+      "name": "Dr. Kavya Patil",
+      "specialization": "Cardiology",
+      "experience": 10,
+      "qualification": "MBBS, MD, DM (Cardiology)",
+      "contact": "9820112233",
+      "email": "kavya.patil@healthcare.in",
+      "available": true
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
