@@ -32,6 +32,12 @@ const appointmentsTbody = document.getElementById('appointments-tbody');
 const tableWrapper = document.getElementById('appointments-table-wrapper');
 const emptyState = document.getElementById('appointments-empty-state');
 
+// Pagination bar control elements
+const paginationBar = document.getElementById('pagination-bar');
+const prevPageBtn = document.getElementById('prev-page-btn');
+const pageInfo = document.getElementById('page-info');
+const nextPageBtn = document.getElementById('next-page-btn');
+
 // Today's statistics badge elements
 const todayTotalCount = document.getElementById('today-total-count');
 const todayScheduledCount = document.getElementById('today-scheduled-count');
@@ -54,10 +60,12 @@ const eTime = document.getElementById('error-time');
 const eType = document.getElementById('error-type');
 const eReason = document.getElementById('error-reason');
 
-// Loaded data lists and edit/cancel state
+// Loaded data lists, pagination, and edit/cancel state
 let patients = [];
 let doctors = [];
 let appointments = [];
+let currentPage = 1;
+const pageSize = 6;
 let editingId = null;
 let pendingCancelId = null;
 
@@ -392,21 +400,58 @@ function updateTodayStats(list) {
     }
 }
 
-// Renders all appointments into the table, or shows the empty state
-function renderAppointments(list) {
-    updateTodayStats(list);
+// Updates stats, slices appointments for the current page, and renders the table
+function displayAppointments() {
+    updateTodayStats(appointments);
 
+    const totalPages = Math.max(1, Math.ceil(appointments.length / pageSize));
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const paginatedList = appointments.slice(startIndex, endIndex);
+
+    if (pageInfo) pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+    if (prevPageBtn) prevPageBtn.disabled = currentPage === 1;
+    if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
+
+    renderAppointments(paginatedList, startIndex);
+}
+
+// Pagination controls to step backward and forward across pages
+if (prevPageBtn) {
+    prevPageBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            displayAppointments();
+        }
+    });
+}
+
+if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', () => {
+        currentPage++;
+        displayAppointments();
+    });
+}
+
+// Renders the current page of appointments into the table, or shows the empty state
+function renderAppointments(list, startIndex = 0) {
     if (!appointmentsTbody) return;
 
     appointmentsTbody.innerHTML = '';
 
     if (list.length === 0) {
         if (tableWrapper) tableWrapper.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
         if (emptyState) emptyState.hidden = false;
         return;
     }
 
     if (tableWrapper) tableWrapper.hidden = false;
+    if (paginationBar) paginationBar.hidden = false;
     if (emptyState) emptyState.hidden = true;
 
     list.forEach((apt, index) => {
@@ -418,7 +463,7 @@ function renderAppointments(list) {
 
         // 1. #
         const indexTd = document.createElement('td');
-        indexTd.textContent = index + 1;
+        indexTd.textContent = startIndex + index + 1;
 
         // 2. Patient
         const patientTd = document.createElement('td');
@@ -508,7 +553,7 @@ async function loadAppointments() {
         }
 
         appointments = await response.json();
-        renderAppointments(appointments);
+        displayAppointments();
     } catch (error) {
         console.error(error);
         showStatus(listStatus, 'Could not load appointments. Make sure json-server is running.', 'error');
@@ -660,10 +705,11 @@ async function loadAllData() {
 
         populatePatientDropdown();
         populateDoctorDropdown();
-        renderAppointments(appointments);
+        displayAppointments();
     } catch (error) {
         console.error(error);
         if (tableWrapper) tableWrapper.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
         showStatus(listStatus, 'Could not load data. Make sure json-server is running.', 'error');
     }
 }
