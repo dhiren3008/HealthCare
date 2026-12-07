@@ -78,7 +78,7 @@ let patients = [];
 let editingId = null;
 let pendingDeleteId = null;
 let currentPage = 1;
-const pageSize = 6;
+const pageSize = 10;
 
 function resetModalMode() {
     editingId = null;

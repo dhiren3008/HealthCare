@@ -54,7 +54,7 @@ const detailemail = document.getElementById('detail-email')
 // Master doctors list (kept untouched) and pagination state
 let doctors = [];
 let currentPage = 1;
-const pageSize = 6;
+const pageSize = 10;
 
 // Displays or clears a success/error banner message in the given status element
 function showStatus(el, message, type) {
