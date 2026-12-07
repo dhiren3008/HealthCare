@@ -74,11 +74,14 @@ const statusFilter =  document.getElementById('status-filter');
 const sortSelect = document.getElementById('sort-select');
 const resetFiltersBtn = document.getElementById('reset-filters-btn');
 
+//record per page
+const recordPerPage = document.getElementById('records-per-page');
+
 let patients = [];
 let editingId = null;
 let pendingDeleteId = null;
 let currentPage = 1;
-const pageSize = 10;
+let pageSize = 10;
 
 function resetModalMode() {
     editingId = null;
@@ -596,6 +599,17 @@ if (patientTbody) {
         applyFilter();
     });
 
+        if (recordPerPage) {
+        recordPerPage.addEventListener('change', (e) => {
+            const selectedNum = Number(e.target.value);
+            if (selectedNum > 0) {
+                pageSize = selectedNum;
+                currentPage = 1;
+                applyFilter();
+            }
+        });
+    }
+
     
 }
 
@@ -683,6 +697,9 @@ function applyFilter () {
     if (pageInfo) pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
     if (prevPageBtn) prevPageBtn.disabled = currentPage === 1;
     if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
+
+    //records per page
+    
 
     renderTable(paginatedList, startIndex);
 }

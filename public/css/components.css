@@ -619,10 +619,29 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 1.25rem;
     padding-top: 1rem;
     border-top: 1px solid var(--color-border);
+}
+
+.pagination-bar select {
+    padding: 0.35rem 0.65rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-navy);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pagination-bar select:focus {
+    outline: none;
+    border-color: var(--color-sky);
+    box-shadow: 0 0 0 3px rgba(103, 144, 181, 0.2);
 }
 
 
@@ -657,9 +676,14 @@
         min-height: 42px;
     }
 
-    .btn-sm {
+    .btn-sm,
+    .pagination-bar select {
         min-height: 36px;
         padding: 0.45rem 0.85rem;
+    }
+
+    .pagination-bar {
+        justify-content: center;
     }
 
     .stats-row {

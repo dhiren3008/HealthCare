@@ -34,6 +34,7 @@ const paginationBar = document.getElementById('pagination-bar');
 const prevPageBtn = document.getElementById('prev-page-btn');
 const pageInfo = document.getElementById('page-info');
 const nextPageBtn = document.getElementById('next-page-btn');
+const recordPerPage = document.getElementById('records-per-page');
 
 //View details modal
 
@@ -54,7 +55,7 @@ const detailemail = document.getElementById('detail-email')
 // Master doctors list (kept untouched) and pagination state
 let doctors = [];
 let currentPage = 1;
-const pageSize = 10;
+let pageSize = 10;
 
 // Displays or clears a success/error banner message in the given status element
 function showStatus(el, message, type) {
@@ -274,6 +275,17 @@ if (nextPageBtn) {
     nextPageBtn.addEventListener('click', () => {
         currentPage++;
         applyFilter();
+    });
+}
+
+if (recordPerPage) {
+    recordPerPage.addEventListener('change', (e) => {
+        const selectedNum = Number(e.target.value);
+        if (selectedNum > 0) {
+            pageSize = selectedNum;
+            currentPage = 1;
+            applyFilter();
+        }
     });
 }
 

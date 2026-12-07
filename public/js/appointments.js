@@ -37,6 +37,7 @@ const paginationBar = document.getElementById('pagination-bar');
 const prevPageBtn = document.getElementById('prev-page-btn');
 const pageInfo = document.getElementById('page-info');
 const nextPageBtn = document.getElementById('next-page-btn');
+const recordPerPage = document.getElementById('records-per-page');
 
 // Today's statistics badge elements
 const todayTotalCount = document.getElementById('today-total-count');
@@ -65,7 +66,7 @@ let patients = [];
 let doctors = [];
 let appointments = [];
 let currentPage = 1;
-const pageSize = 10;
+let pageSize = 10;
 let editingId = null;
 let pendingCancelId = null;
 
@@ -434,6 +435,17 @@ if (nextPageBtn) {
     nextPageBtn.addEventListener('click', () => {
         currentPage++;
         displayAppointments();
+    });
+}
+
+if (recordPerPage) {
+    recordPerPage.addEventListener('change', (e) => {
+        const selectedNum = Number(e.target.value);
+        if (selectedNum > 0) {
+            pageSize = selectedNum;
+            currentPage = 1;
+            displayAppointments();
+        }
     });
 }
 
